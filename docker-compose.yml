@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # MongoDB service
+  mongo:
+    image: mongo:5.0
+    container_name: ride_matching_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ride_matching
+    volumes:
+      - mongo_data:/data/db
+      - ./scripts/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - ride_matching_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/ride_matching --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # Flask application service
+  app:
+    build: .
+    container_name: ride_matching_app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/ride_matching
+      - MONGO_DB_NAME=ride_matching
+      - MONGO_COLLECTION_NAME=rides
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - ride_matching_network
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "python", "cli/init_db.py", "--health-check"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  ride_matching_network:
+    driver: bridge

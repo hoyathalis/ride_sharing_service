@@ -1,0 +1,21 @@
+{
+  "supported_vehicle_types": ["car", "truck", "bike", "van"],
+  "vehicle_fallbacks": {
+    "car": ["truck", "van"],
+    "truck": ["van", "car"],
+    "bike": ["car", "van"],
+    "van": ["truck", "car"]
+  },
+  "vehicle_capacity": {
+    "car": 4,
+    "truck": 2,
+    "bike": 1,
+    "van": 8
+  },
+  "vehicle_descriptions": {
+    "car": "Standard passenger car",
+    "truck": "Pickup truck for cargo",
+    "bike": "Motorcycle or scooter",
+    "van": "Large passenger van"
+  }
+}

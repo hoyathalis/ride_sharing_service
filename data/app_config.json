@@ -1,0 +1,25 @@
+{
+  "matching_config": {
+    "nearby_distance_threshold_km": 5.0,
+    "time_window_minutes": 30,
+    "max_search_results": 10,
+    "default_distance_threshold_km": 5.0,
+    "default_time_window_minutes": 30
+  },
+  "scoring_weights": {
+    "distance_penalty_per_km": 2.0,
+    "time_penalty_per_minute": 0.5,
+    "exact_vehicle_bonus": 10.0,
+    "base_score": 100.0
+  },
+  "database_config": {
+    "rides_collection": "rides",
+    "cities_collection": "cities",
+    "config_collection": "app_config"
+  },
+  "api_config": {
+    "max_request_size": "1MB",
+    "rate_limit_per_minute": 100,
+    "default_timeout_seconds": 30
+  }
+}
